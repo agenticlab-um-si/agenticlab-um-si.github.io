@@ -4,6 +4,7 @@ import Layout from '../../../layouts/Layout.astro';
 import ReferenceRow from '../../../components/ReferenceRow.astro';
 import PersonLinks from '../../../components/PersonLinks.astro';
 import EventRow from '../../../components/EventRow.astro';
+import EventGallery from '../../../components/EventGallery.astro';
 import {collection,href,asset,t,dateLabel,eventDateLabel,referenceType,eventType,isUpcoming,type Lang} from '../../../lib/site';
 export async function getStaticPaths(){
   const result=[];
@@ -21,6 +22,7 @@ const {Content}=await render(entry);
 const r=section==='references'?entry as CollectionEntry<'references'>:undefined;
 const p=section==='people'?entry as CollectionEntry<'people'>:undefined;
 const e=section==='events'?entry as CollectionEntry<'events'>:undefined;
+const photos=e?.data.photos??[];
 const area=section==='research'?entry as CollectionEntry<'research'>:undefined;
 const names:Record<string,string>={people:t(lang,'People','Ljudje'),research:t(lang,'Research','Raziskovanje'),references:t(lang,'References','Reference'),events:t(lang,'Events','Dogodki')};
 const related=(p||area)?(await collection('references',lang)).filter(ref=>p?ref.data.contributors.includes(p.data.key):ref.data.researchAreas.includes(area!.data.key as typeof ref.data.researchAreas[number])):[];
@@ -40,6 +42,7 @@ const relatedEvents=(p||area||r)?(await collection('events',lang)).filter(event=
       {e&&isUpcoming(e)&&e.data.registrationUrl&&<a class="button primary mt-5" href={e.data.registrationUrl}>{t(lang,'Register for the event','Prijava na dogodek')}<span aria-hidden="true">↗</span></a>}
       {area&&<div class="side-note"><strong>{t(lang,'Connected research','Povezano raziskovanje')}</strong><p>{t(lang,'Systematic, measurable and reusable engineering approaches.','Sistematični, merljivi in ponovno uporabljivi inženirski pristopi.')}</p><a class="text-link mt-5" href={href(lang,'references')}>{t(lang,'Explore references','Raziščite reference')} ↗</a></div>}
     </aside><div><div class="prose"><Content/></div>{r&&<div class="tags mt-8" data-accent={r.data.accent}>{r.data.tags.map(tag=><span class="tag">{tag}</span>)}</div>}{r?.data.sources.length? <div class="source-note"><strong>{t(lang,'Metadata source','Vir metapodatkov')}</strong>{r.data.sources.map(url=><a href={url}>{url.startsWith('https://api.crossref.org/')?'Crossref':'Springer'} ↗</a>)}<p>{t(lang,'Bibliographic details checked against publisher-deposited records; the summary is based on the published abstract.','Bibliografski podatki so preverjeni v zapisih založnika; opis temelji na objavljenem povzetku.')}</p></div>:null}{linkedAreas.length>0&&<div class="mt-16"><h2 class="mb-6">{t(lang,'Related research areas','Povezana raziskovalna področja')}</h2><ul>{linkedAreas.map(item=><li><a href={href(lang,`research/${item.data.key}`)}>{item.data.title}</a></li>)}</ul></div>}{area&&related.length>0&&<div class="mt-16"><h2 class="mb-8">{t(lang,'Related publications','Povezane objave')}</h2><div class="reference-list">{related.map(reference=><ReferenceRow reference={reference} lang={lang}/>)}</div></div>}{linkedReferences.length>0&&<div class="mt-16"><h2 class="mb-8">{t(lang,'Related publications','Povezane objave')}</h2><div class="reference-list">{linkedReferences.map(reference=><ReferenceRow reference={reference} lang={lang}/>)}</div></div>}{relatedEvents.length>0&&<div class="mt-16"><h2 class="mb-8">{t(lang,'Related events','Povezani dogodki')}</h2>{relatedEvents.map(event=><EventRow event={event} lang={lang}/>)}</div>}</div></section>
+    {photos.length > 0 && <EventGallery lang={lang} photos={photos} />}
   </>}
 </Layout>
 <style>

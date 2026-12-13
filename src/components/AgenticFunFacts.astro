@@ -1,0 +1,173 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { t } from '../lib/site';
+
+interface Props {
+  entry: CollectionEntry<'funFacts'>;
+}
+
+const { title, lang, facts } = Astro.props.entry.data;
+const sourceLabel = t(lang, 'Source', 'Vir');
+const choices = facts.map(({ id, emoji, text, source }) => {
+  const parts = text.split(/(\*\*[^*\n]+\*\*)/).map((part, index) => {
+    const strong = index % 2 === 1;
+    return { text: strong ? part.slice(2, -2) : part, strong };
+  }).filter(part => part.text);
+  return { id, emoji, parts, source };
+});
+const first = choices[0];
+---
+<div class="fact-frame" data-fact-frame>
+  <section class="fun-facts" aria-labelledby="fun-facts-title" data-fun-facts={JSON.stringify(choices)}>
+    <h2 id="fun-facts-title">{title}</h2>
+    <div class="fact-body">
+      <span class="fact-emoji" data-fact-emoji aria-hidden="true">{first.emoji}</span>
+      <p data-fact-text aria-live="polite" aria-atomic="true">{first.parts.map(({ text, strong }) => strong ? <strong>{text}</strong> : text)}</p>
+    </div>
+    <div class="fact-actions">
+      <a class="fact-source" data-fact-source href={first.source.url} aria-label={`${sourceLabel}: ${first.source.label}`}>{sourceLabel}</a>
+      <button class="button" type="button" data-next-fact hidden>{t(lang, 'Another one!', 'Še ena!')}</button>
+    </div>
+  </section>
+</div>
+
+<script>
+  import type { CollectionEntry } from 'astro:content';
+
+  type Fact = Pick<CollectionEntry<'funFacts'>['data']['facts'][number], 'id' | 'emoji' | 'source'> & {
+    parts: { text: string; strong: boolean }[];
+  };
+
+  const frame = document.querySelector<HTMLElement>('[data-fact-frame]');
+  const card = frame?.querySelector<HTMLElement>('[data-fun-facts]');
+  const emoji = card?.querySelector<HTMLElement>('[data-fact-emoji]');
+  const text = card?.querySelector<HTMLElement>('[data-fact-text]');
+  const source = card?.querySelector<HTMLAnchorElement>('[data-fact-source]');
+  const next = card?.querySelector<HTMLButtonElement>('[data-next-fact]');
+
+  if (frame && card && emoji && text && source && next) {
+    const facts: Fact[] = JSON.parse(card.dataset.funFacts ?? '[]');
+    const sourceLabel = source.textContent?.trim() ?? '';
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let remaining: Fact[] = [];
+    let previousId: string | undefined;
+    let isMoving = false;
+
+    const showNext = () => {
+      if (remaining.length === 0) remaining = [...facts];
+      let index = Math.floor(Math.random() * remaining.length);
+      if (remaining[index].id === previousId) index = (index + 1) % remaining.length;
+      const [fact] = remaining.splice(index, 1);
+      previousId = fact.id;
+      emoji.textContent = fact.emoji ?? '';
+      text.replaceChildren(...fact.parts.map(part => {
+        if (!part.strong) return document.createTextNode(part.text);
+        const emphasis = document.createElement('strong');
+        emphasis.textContent = part.text;
+        return emphasis;
+      }));
+      source.href = fact.source.url;
+      source.setAttribute('aria-label', `${sourceLabel}: ${fact.source.label}`);
+    };
+
+    if (facts.length > 1) {
+      showNext();
+      next.hidden = false;
+      next.addEventListener('click', async () => {
+        if (isMoving) return;
+        if (reducedMotion.matches || typeof card.animate !== 'function') {
+          showNext();
+          return;
+        }
+
+        isMoving = true;
+        try {
+          const exit = card.animate([
+            { transform: 'translateX(0) rotate(0)', opacity: 1 },
+            { transform: 'translateX(-104%) rotate(-1deg)', opacity: .35 },
+          ], { duration: 200, easing: 'ease-in', fill: 'forwards' });
+          await exit.finished.catch(() => {});
+
+          const oldHeight = card.offsetHeight;
+          showNext();
+          exit.cancel();
+
+          const entryTiming = { duration: 290, easing: 'cubic-bezier(.2,.8,.25,1)' };
+          const entry = card.animate([
+            { transform: 'translateX(104%) rotate(1deg)', opacity: .35 },
+            { transform: 'translateX(0) rotate(0)', opacity: 1 },
+          ], entryTiming);
+          frame.animate({ height: [`${oldHeight}px`, `${card.offsetHeight}px`] }, entryTiming);
+          await entry.finished.catch(() => {});
+        } finally {
+          isMoving = false;
+        }
+      });
+    }
+  }
+</script>
+
+<style>
+  .fact-frame {
+    max-width: 33rem;
+    margin-top: clamp(1.75rem, 3.5vw, 2.65rem);
+    overflow: hidden;
+    overflow: clip;
+  }
+
+  .fun-facts {
+    padding: 1.15rem clamp(1rem, 2vw, 1.45rem);
+    border: 1px solid var(--color-line);
+    border-inline-start: 3px solid var(--color-brand);
+    border-radius: var(--radius);
+    background: color-mix(in srgb, var(--color-brand-soft) 52%, var(--color-surface));
+  }
+
+  h2 {
+    color: var(--color-brand);
+    font-size: clamp(1.05rem, 2.1vw, 1.28rem);
+    font-weight: 750;
+    letter-spacing: -.025em;
+  }
+
+  .fact-body {
+    display: flex;
+    align-items: baseline;
+    gap: .4em;
+    min-height: 3lh;
+    margin-block: .55rem .65rem;
+    font-size: .88rem;
+    line-height: 1.55;
+  }
+
+  .fact-emoji:empty {
+    display: none;
+  }
+
+  .fact-body :global(strong) {
+    font-weight: 750;
+  }
+
+  .fact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: .55rem 1rem;
+  }
+
+  .fact-source {
+    color: var(--color-brand);
+    font-size: .76rem;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+
+  .fact-actions .button {
+    padding: .4rem .8rem;
+    min-height: 2rem;
+    color: var(--color-brand);
+    font-size: .75rem;
+  }
+
+</style>

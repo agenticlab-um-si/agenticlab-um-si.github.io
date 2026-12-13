@@ -144,3 +144,20 @@
 
 - [x] Match the header's 450 weight for the footer lab suffix, preserving the bold agentic prefix and brand-coloured dot.
 - [x] Run verification and review the footer in Safari.
+
+## 3 December 2026 event archive
+
+- [x] Archive the event in both languages and update the announcement to reflect that it has taken place.
+- [x] Add the three supplied photographs to both event detail pages as optimized WebP files.
+- [x] Omit the upcoming events section when the calendar has no upcoming events.
+
+## Homepage engineering note
+
+- [x] Remove arrows from the three workflow cards and the closing line in both languages.
+
+## Homepage Agentic Fun Facts
+
+- [x] Import the 50 supplied facts into paired Markdown files with their identifiers, categories and sources.
+- [x] Add a bilingual homepage card with a static fallback and a button that cycles through facts in random order.
+- [x] Add a topical emoji and emphasize the main takeaway of each fact in both languages.
+- [x] Slide the current card out to the left and the next card in from the right, with an instant swap when reduced motion is enabled.

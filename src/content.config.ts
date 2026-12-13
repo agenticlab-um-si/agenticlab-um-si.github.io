@@ -9,8 +9,25 @@ const date = z.string().refine(value => /^\d{4}-\d{2}-\d{2}/.test(value) && !Num
 const research = defineCollection({ loader: glob({ pattern: '**/*.md', base: './src/content/research' }), schema: z.object({ ...common, accent: z.enum(['agentic','ai4se','quality','devops','architecture','ux']), topics: tags }) });
 const references = defineCollection({ loader: glob({ pattern: '**/*.md', base: './src/content/references' }), schema: z.object({ ...common, type: z.enum(['research-project','publication','experiment','prototype','case-study','method','pattern','tool']), year: z.number().optional(), status: z.string().optional(), featured: z.boolean().default(false), authors: tags, contributors: tags, researchAreas, externalUrl: z.url().optional(), doi: z.string().optional(), journal: z.string().optional(), volume: z.string().optional(), issue: z.string().optional(), articleNumber: z.string().optional(), pages: z.string().optional(), publishedOnline: z.string().optional(), tags, accent: z.string().default('agentic'), image: z.string().optional(), sources: tags }) });
 // Registration links are separate from general event websites.
-const events = defineCollection({ loader: glob({ pattern: '**/*.md', base: './src/content/events' }), schema: z.object({ ...common, date, endDate: date.optional(), location: z.string(), eventType: z.enum(['public-talk','invited-talk','conference-talk','workshop','seminar','conference','research-seminar','industry-event','training']), status: z.enum(['upcoming','past']), registrationUrl: z.url().optional(), externalUrl: z.url().optional(), featured: z.boolean().default(false), demo: z.boolean().default(false), price: z.string().optional(), speakers: tags, contributors: tags, researchAreas, references: tags, conference: z.string().optional(), track: z.string().optional() }) });
+const eventPhoto = z.object({ src: z.string(), alt: z.string().min(1), width: z.number().int().positive(), height: z.number().int().positive() });
+const events = defineCollection({ loader: glob({ pattern: '**/*.md', base: './src/content/events' }), schema: z.object({ ...common, date, endDate: date.optional(), location: z.string(), eventType: z.enum(['public-talk','invited-talk','conference-talk','workshop','seminar','conference','research-seminar','industry-event','training']), status: z.enum(['upcoming','past']), registrationUrl: z.url().optional(), externalUrl: z.url().optional(), featured: z.boolean().default(false), demo: z.boolean().default(false), price: z.string().optional(), speakers: tags, contributors: tags, researchAreas, references: tags, conference: z.string().optional(), track: z.string().optional(), photos: z.array(eventPhoto).default([]) }) });
 const people = defineCollection({ loader: glob({ pattern: '**/*.md', base: './src/content/people' }), schema: z.object({ ...common, name: z.string(), labRole: z.string(), academicRole: z.string().optional(), affiliation: z.string().optional(), email: z.email().optional(), image: z.string().optional(), feriUrl: z.url().optional(), linkedinUrl: z.url().optional(), githubUrl: z.url().optional(), orcidUrl: z.url().optional(), scholarUrl: z.url().optional(), websiteUrl: z.url().optional(), researchAreas: tags, memberType: z.enum(['core','collaborator']) }) });
 const services = defineCollection({ loader: glob({ pattern: '**/*.md', base: './src/content/services' }), schema: z.object({ ...common, topics: tags }) });
 const pages = defineCollection({ loader: glob({ pattern: '**/*.md', base: './src/content/pages' }), schema: z.object({ ...common, eyebrow: z.string().optional(), headline: z.string().optional(), supporting: z.string().optional() }) });
-export const collections = { research, references, events, people, services, pages };
+const funFacts = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/fun-facts' }),
+  schema: z.object({
+    lang: common.lang,
+    key: common.key,
+    title: common.title,
+    order: common.order,
+    facts: z.array(z.object({
+      id: z.string().min(1),
+      category: z.string().min(1),
+      emoji: z.string().optional(),
+      text: z.string().min(1),
+      source: z.object({ label: z.string().min(1), url: z.url({ protocol: /^https?$/ }) }),
+    })).min(1),
+  }),
+});
+export const collections = { research, references, events, people, services, pages, funFacts };

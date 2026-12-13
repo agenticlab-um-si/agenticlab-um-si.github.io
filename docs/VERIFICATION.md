@@ -228,3 +228,24 @@ No Playwright/Lighthouse/axe audit, real-device test, broad cross-browser test o
 - Footer lab suffix now uses font-weight 450, matching the header. The dot retains its brand colour and agentic retains the existing bold weight. Shared footer applies to both languages.
 - `npm run verify` passed: 0 errors/warnings/hints; 78 static pages, 76 translated routes, 2,880 internal links/assets; all 5 calendar cases passed. `git diff --check` passed.
 - Safari desktop: visually confirmed the Slovenian homepage footer displays bold agentic with a lighter lab suffix, with normal footer spacing. No additional mobile/theme review, deployment or push.
+
+## 3 December 2026 event archive
+
+- `npm run verify` passed with 0 errors, warnings or hints, 79 HTML pages, 76 translated routes, 2,752 internal links/assets, and all five calendar cases.
+- Generated HTML confirms the event is absent from both homepages and appears first in both event archives. Both detail pages show the past status, link to the DIGI-SI event page, and contain three linked photos with localized alternative text and no registration prompt. An archived event without photos has no gallery.
+- All three build assets decode as 1600 × 1200 WebP and total 353,698 bytes. They are served from `public/images/events/` independently of the TIFF originals in `temp/`.
+- Safari desktop confirmed the Slovenian archive placement and showed all three gallery images in a row. The dev server initially retained the old content schema. Rebuilding its local content store restored the gallery, and the refreshed development page was checked in Safari.
+- After hiding the upcoming section when it is empty, `npm run verify` and generated HTML checks passed for both languages. Safari desktop confirmed that the Slovenian archive follows the introduction directly, with the 3 December event first.
+
+## Homepage engineering note
+
+- `npm run verify` passed with 0 errors, warnings or hints. Generated HTML confirms that the three cards and the closing line contain no arrows in either language.
+- Safari desktop confirmed the updated Slovenian card layout and closing line alongside the two homepage links.
+
+## Homepage Agentic Fun Facts
+
+- `npm run verify` passed with 0 errors, warnings or hints, 79 HTML pages, 76 translated routes, 2,752 internal links/assets, and all five calendar cases.
+- Both static homepages contain a readable fact and its source without JavaScript. Their browser data includes the same 50 IDs and source URLs. Two full cycles of the built script in each language covered all 50 facts per cycle without repeats and kept the source URL and accessible label in sync with the fact.
+- In desktop Safari, the Slovenian card appeared below the homepage actions beside the engineering note. The Slovenian and English buttons both changed the fact and source on the page.
+- After adding emoji and emphasis, `npm run verify` passed and the built script rendered a topical emoji, semantic emphasis and the matching source for all 50 facts in each language. Desktop Safari showed the updated Slovenian card after a button click, with the full sentence and source exposed in the accessibility tree.
+- After adding the card transition, `npm run verify` passed. Tests of both built scripts confirmed the leftward exit, right-side entry, height adjustment, repeated-click guard and instant swap with reduced motion. Desktop Safari confirmed that clicking the Slovenian button displays the next fact and its source in the frame.

@@ -1,0 +1,55 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { asset, t, type Lang } from '../lib/site';
+
+interface Props {
+  lang: Lang;
+  photos: CollectionEntry<'events'>['data']['photos'];
+}
+
+const { lang, photos } = Astro.props;
+---
+<section class="container event-gallery" aria-labelledby="event-photos">
+  <h2 id="event-photos">{t(lang, 'Event photos', 'Fotografije z dogodka')}</h2>
+  <ul role="list">
+    {photos.map(({ src, alt, width, height }) => (
+      <li>
+        <a href={asset(src)}>
+          <img src={asset(src)} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .event-gallery {
+    padding-bottom: var(--space-section);
+  }
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    display: block;
+    border-radius: var(--radius);
+  }
+
+  img {
+    width: 100%;
+    height: auto;
+    border-radius: inherit;
+  }
+
+  @media (max-width: 640px) {
+    ul {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

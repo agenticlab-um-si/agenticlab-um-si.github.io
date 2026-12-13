@@ -101,3 +101,11 @@ The user confirmed Viktor Taneski is **Docent / Assistant Professor** and Lidija
 ## Luka Četina biography update — 11 November 2026
 
 The user supplied the complete Slovenian and English descriptions of Luka Četina’s research and teaching, plus ORCID https://orcid.org/0009-0000-0267-1092. Both biographies and their short descriptions use the supplied wording verbatim; the ORCID is recorded in both language entries.
+
+## 3 December event photographs — 13 December 2026
+
+The user confirmed that the event had taken place and supplied three TIFF photographs from the event in `temp/`. The public gallery uses WebP copies in `public/images/events/demystifying-agentic-development/`.
+
+## Agentic Fun Facts — 13 December 2026
+
+The user supplied 50 bilingual entries in `temp/agentic-fun-facts.md`. The paired Markdown files in `src/content/fun-facts/` retain every entry ID and localized category, with the original research or project linked from each fact. Some entries were edited for scope or attribution, including the 2025 METR study and the resource comparison from Anthropic's research system. [METR study](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/) · [Anthropic's multi-agent research system](https://www.anthropic.com/research/multi-agent-research-system)

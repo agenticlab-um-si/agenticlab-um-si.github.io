@@ -7,19 +7,30 @@ date: "2026-12-03T09:00:00+01:00"
 endDate: "2026-12-03T13:00:00+01:00"
 location: "UM FERI, Koroška cesta 46, 2000 Maribor"
 eventType: "public-talk"
-status: "upcoming"
+status: "past"
 demo: false
-featured: true
-registrationUrl: "https://digi-si.eu/izobrazevanja/gradimo-informacijske-re%C5%A1itve-in-storitve-z-agenti-ui"
-price: "Cena in pogoji na DIGI-SI"
+externalUrl: "https://digi-si.eu/izobrazevanja/gradimo-informacijske-re%C5%A1itve-in-storitve-z-agenti-ui"
+photos:
+  - src: "images/events/demystifying-agentic-development/01.webp"
+    alt: "Pogled iz zadnjega dela predavalnice na udeležence in projekcijsko platno"
+    width: 1600
+    height: 1200
+  - src: "images/events/demystifying-agentic-development/02.webp"
+    alt: "Predavatelj ob projekcijskem platnu s stolpčnim grafikonom"
+    width: 1600
+    height: 1200
+  - src: "images/events/demystifying-agentic-development/03.webp"
+    alt: "Predavatelj pri katedru med predstavitvijo tehničnega primera"
+    width: 1600
+    height: 1200
 order: 1
 ---
 
 Agenti umetne inteligence predstavljajo nov način uporabe generativne umetne inteligence pri razvoju informacijskih rešitev in storitev. Njihova vloga ni omejena zgolj na pisanje kode, temveč lahko sodelujejo skozi celoten razvojni cikel – od razumevanja zahtev in priprave specifikacij do načrtovanja, implementacije, testiranja, uvajanja in vzdrževanja.
 
-Na štiriurnem predavanju bomo pogledali, kako agentni razvoj dejansko poteka, kako pripraviti zahteve in specifikacije, ki jih agenti razumejo in lahko učinkovito uporabijo, ter kaj sodobni agenti že zmorejo in kje so njihove omejitve. Obravnavali bomo tudi dilemo med lokalnimi in oblačnimi agenti, nove varnostne pomisleke ter vpliv agentov na razvojne procese in vloge v ekipah. Predavanje bo dopolnjeno s praktičnimi prikazi.
+Na štiriurnem predavanju smo pogledali, kako agentni razvoj dejansko poteka, kako pripraviti zahteve in specifikacije, ki jih agenti razumejo in lahko učinkovito uporabijo, ter kaj sodobni agenti že zmorejo in kje so njihove omejitve. Obravnavali smo tudi dilemo med lokalnimi in oblačnimi agenti, nove varnostne pomisleke ter vpliv agentov na razvojne procese in vloge v ekipah. Predavanje so dopolnili praktični prikazi.
 
-Predavanje je namenjeno razvijalcem, strokovnjakom s področja informacijskih tehnologij in podjetjem, ki želijo razumeti možnosti, omejitve in praktično uporabo agentov umetne inteligence pri razvoju informacijskih rešitev in storitev.
+Predavanje je bilo namenjeno razvijalcem, strokovnjakom s področja informacijskih tehnologij in podjetjem, ki želijo razumeti možnosti, omejitve in praktično uporabo agentov umetne inteligence pri razvoju informacijskih rešitev in storitev.
 
 ## Vsebina
 
@@ -34,9 +45,3 @@ Predavanje je namenjeno razvijalcem, strokovnjakom s področja informacijskih te
 - En agent ali večagentni razvoj
 - Kako agenti spreminjajo razvojne procese in vloge v ekipah
 - Odprta vprašanja in razprava
-
-## Praktične informacije
-
-Dogodek bo potekal na UM FERI, Koroška cesta 46, 2000 Maribor.
-
-[Prijave potekajo prek DIGI-SI](https://digi-si.eu/izobrazevanja/gradimo-informacijske-re%C5%A1itve-in-storitve-z-agenti-ui), kjer so objavljeni tudi cena, možnosti subvencioniranja in pogoji udeležbe glede na vrsto organizacije.
