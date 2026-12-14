@@ -155,6 +155,7 @@
 - [x] Archive the event in both languages and update the announcement to reflect that it has taken place.
 - [x] Add the three supplied photographs to both event detail pages as optimized WebP files.
 - [x] Omit the upcoming events section when the calendar has no upcoming events.
+- [x] Replace the event description with the supplied bilingual recap and update the venue and format.
 
 ## Homepage engineering note
 

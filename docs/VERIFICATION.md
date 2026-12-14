@@ -242,6 +242,7 @@ No Playwright/Lighthouse/axe audit, real-device test, broad cross-browser test o
 - All three build assets decode as 1600 × 1200 WebP and total 353,698 bytes. They are served from `public/images/events/` independently of the TIFF originals in `temp/`.
 - Safari desktop confirmed the Slovenian archive placement and showed all three gallery images in a row. The dev server initially retained the old content schema. Rebuilding its local content store restored the gallery, and the refreshed development page was checked in Safari.
 - After hiding the upcoming section when it is empty, `npm run verify` and generated HTML checks passed for both languages. Safari desktop confirmed that the Slovenian archive follows the introduction directly, with the 3 December event first.
+- After the recap update, `npm run verify` passed. Generated HTML includes all seven paragraphs in each language, the corrected venue and seminar format, the lab link, all three gallery images and the updated archive summaries. Desktop Safari showed both detail pages, and the language switcher opened the corresponding page.
 
 ## Homepage engineering note
 

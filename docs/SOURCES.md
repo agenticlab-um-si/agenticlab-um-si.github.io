@@ -64,7 +64,7 @@ Research links are editorial topic associations: code completion → AI4SE and U
 
 The seven investigation entries, six focus areas, six collaboration formats, institutional context and strategic direction derive from the user's brief. They are research topics and proposed approaches, not fabricated completed projects, datasets, funding awards, benchmarks, clients or validated results. They have no invented completion dates or authors.
 
-The initial fictional event was replaced on **5 November 2026** with real event details supplied directly by the user: **Gradimo informacijske rešitve in storitve z agenti UI / Building IT Applications and Services with AI Agents**, **3 December 2026, 09:00–13:00 Europe/Ljubljana**. Both descriptions and topic lists come from the user's bilingual text; the final two English topics are also translated into Slovenian for parity. The event is no longer marked as a demo. Free admission and Maribor (venue to be announced) remain as confirmed by the user's instruction that other details are correct. No host, named speakers or registration are invented. The original content key and URLs are preserved.
+The initial fictional event was replaced on **5 November 2026** with real event details supplied directly by the user: **Gradimo informacijske rešitve in storitve z agenti UI / Building Information Solutions and Services with AI Agents**, **3 December 2026, 09:00–13:00 Europe/Ljubljana**. The English title reflects the user's updated wording. Both descriptions and topic lists come from the user's bilingual text; the final two English topics are also translated into Slovenian for parity. The event is no longer marked as a demo. Free admission and Maribor (venue to be announced) remain as confirmed by the user's instruction that other details are correct. No host, named speakers or registration are invented. The original content key and URLs are preserved.
 
 ## External-link checks
 
@@ -105,6 +105,10 @@ The user supplied the complete Slovenian and English descriptions of Luka Četin
 ## 3 December event photographs — 13 December 2026
 
 The user confirmed that the event had taken place and supplied three TIFF photographs from the event in `temp/`. The public gallery uses WebP copies in `public/images/events/demystifying-agentic-development/`.
+
+## 3 December event recap
+
+The user supplied the complete Slovenian and English recaps, including the presenters, the DIGI-SI 2.0 project context and the seminar content. The recaps identify Miklošič Hall at the University of Maribor Rectorate as the venue. The event metadata uses that venue in both languages and classifies the event as a seminar.
 
 ## Agentic Fun Facts — 13 December 2026
 

@@ -1,12 +1,12 @@
 ---
 lang: "en"
 key: "demystifying-agentic-development"
-title: "Building IT Applications and Services with AI Agents"
-shortDescription: "From Conversational AI to Autonomous Collaboration with Agents in the Development Process"
+title: "Building Information Solutions and Services with AI Agents"
+shortDescription: "A practical seminar on defining tasks for AI agents, enabling autonomous work, and verifying the quality of their results."
 date: "2026-12-03T09:00:00+01:00"
 endDate: "2026-12-03T13:00:00+01:00"
-location: "UM FERI, Koroška cesta 46, 2000 Maribor"
-eventType: "public-talk"
+location: "Miklošič Hall, University of Maribor Rectorate"
+eventType: "seminar"
 status: "past"
 demo: false
 externalUrl: "https://digi-si.eu/izobrazevanja/gradimo-informacijske-re%C5%A1itve-in-storitve-z-agenti-ui"
@@ -26,22 +26,16 @@ photos:
 order: 1
 ---
 
-AI agents represent a new way of using generative artificial intelligence in the development of information solutions and services. Their role is not limited to writing code: they can participate throughout the entire development lifecycle, from understanding requirements and preparing specifications to planning, implementation, testing, deployment, and maintenance.
+How can we describe a development task to an AI agent, enable it to work autonomously, and verify the quality of its results? These were the central questions of the demystification seminar “Building Information Solutions and Services with AI Agents”, held by members of the Agentic Lab at the Institute of Informatics, UM FERI, on 3 December 2026 as part of the DIGI-SI 2.0 project, in the Miklošič Hall at the University of Maribor Rectorate.
 
-In this four-hour lecture, we explored how agentic development works in practice, how to prepare requirements and specifications that agents can understand and use effectively, what modern AI agents are already capable of, and where their limitations lie. We also addressed the choice between local and cloud-based agents, emerging security concerns, and the impact of AI agents on development processes and team roles. The lecture included practical demonstrations.
+The seminar was delivered by Associate Prof. Dr. Luka Pavlič, Teaching Assistant Alen Rajšp, Teaching Assistant Lidija Vincekovič, Tanej Buhin, Teaching Assistant Luka Četina, and Assistant Prof. Dr. Viktor Taneski. Through practical demonstrations, their own experiments, and recent industry findings, they presented the opportunities and challenges of agentic software development.
 
-The lecture was intended for developers, IT professionals, and companies that want to understand the possibilities, limitations, and practical use of AI agents in the development of information solutions and services.
+Together, the participants demystified the software development agents mechanics, explored the differences between local and cloud-based execution, the importance of context and specifications, specification-driven and test-driven development, adaptations to continuous delivery pipelines, security risks, multi-agent approaches, and methods for ensuring quality, oversight, and traceability of agent activities.
 
-## Topics
+A particularly interesting experiment involved developing a business travel management application using twelve different combinations of development agents and language models. Using the same example, the presenters also illustrated the security risks of agentic development and demonstrated how attackers can exploit the careless use of external tools and unverified components in the software supply chain.
 
-- From generative AI to AI agents
-- The role of agents throughout the entire development lifecycle
-- How to prepare requirements, specifications, and context that agents can understand
-- Practical demonstration of an agentic development process
-- Implementation, testing, verification, deployment, and maintenance
-- Local agents vs. cloud-based agents
-- Emerging security challenges: access to code, data, tools, and development environments
-- What agents can do, where human involvement is still needed, and how to verify their results
-- Single-agent vs. multi-agent development
-- How agents are changing development processes and team roles
-- Open questions and discussion
+The concluding discussion addressed the evolving role of software developers, organisational adaptations within development teams, and questions of autonomy, trust, and accountability.
+
+The central message of the seminar was that agentic development does not diminish the importance of software engineering – it makes it even more essential. The focus is shifting from writing code directly to understanding problems, preparing specifications, guiding agents, and ensuring the quality and security of software solutions.
+
+Learn more about the activities of Agentic Lab UM FERI: [agenticlab.feri.um.si](https://agenticlab.feri.um.si).
