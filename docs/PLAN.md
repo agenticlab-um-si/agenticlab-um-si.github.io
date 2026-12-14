@@ -49,6 +49,11 @@
 - [x] Run the Pages workflow on every push to `main`, verify before artifact upload and deploy only the successful build, using the standard `github-pages` environment.
 - [x] Document one-time Pages setup and validate workflow YAML, production URLs and full static verification locally. Remote execution remains to be confirmed after pushing.
 
+## GitHub Pages actions update — 14 December 2026
+
+- [x] Update the Pages configuration and artifact upload actions to versions that use Node.js 24.
+- [ ] Confirm the updated workflow and verify that the custom domain serves the homepage after the next push to `main`.
+
 ## Default language — 11 November 2026
 
 - [x] Make the root redirect default to English, including English metadata and the primary fallback link; update README and verify the redirect in Safari.

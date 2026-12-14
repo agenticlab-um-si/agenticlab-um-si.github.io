@@ -65,6 +65,12 @@ This supersedes the bilingual launch-page routing described in the earlier confi
 - Additional local assertions passed: workflow parses as YAML; push branch, build environment, verification step, deployment dependency and token permissions match the intended configuration; all **76 sitemap URLs** use the production origin with `/en/` or `/sl/`; both homepages have correct canonical, alternate-language and image URLs; robots points to the production sitemap; root redirects to `/en/`.
 - README and `.env.example` now document the real origin, root base, automatic deployment and one-time repository **Settings → Pages → Source: GitHub Actions** setup. No remote settings were changed, workflow dispatched, deployment performed or push made. Remote Actions execution and Pages hosting remain unverified until the changes are pushed and Pages is enabled. No layout changes or new browser review for this configuration change; the development server remains running.
 
+## GitHub Pages actions update — 14 December 2026
+
+- Updated `actions/configure-pages` to `v6` and `actions/upload-pages-artifact` to `v5`. The configuration action and the artifact upload it calls use Node.js 24. [Configure Pages v6](https://github.com/actions/configure-pages/releases/tag/v6.0.0) · [Upload Pages Artifact v5](https://github.com/actions/upload-pages-artifact/releases/tag/v5.0.0)
+- Parsed the workflow YAML and verified the push trigger on `main`, manual dispatch, `npm run verify`, `dist` artifact path and deployment dependency on the build. The local verification passed with 79 HTML pages, 76 translated routes, 2,752 internal links and assets, and all 5 calendar cases.
+- The updated workflow and the custom-domain response are pending verification after the next push to `main`.
+
 ## Default language — 11 November 2026
 
 - Root `/` now redirects to `/en/` using the existing base-aware helper. Its HTML language, description and primary fallback link are English; Slovenian remains available through `/sl/` and language controls.
